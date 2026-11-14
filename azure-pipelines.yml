@@ -54,6 +54,11 @@ stages:
         backendAzureRmStorageAccountName: 'niteshstg25'
         backendAzureRmContainerName: 'nitu'
         backendAzureRmKey: 'terraform.tfstate'    
+
+# ADD THESE 2 LINES HERE
+    - script: terraform state list
+      displayName: 'Check Terraform State'
+      
     - task: TerraformTask@5
       inputs:
         provider: 'azurerm'
