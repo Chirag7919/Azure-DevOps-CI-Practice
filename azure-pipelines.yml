@@ -57,6 +57,7 @@ stages:
       inputs:
         provider: 'azurerm'
         command: 'apply'
+        commandOptions: 'tfplan'
         environmentServiceNameAzureRM: 'Pay-As-You-Go (36acc020-70d9-4256-b01b-f8395250115f)'
 
     - task: DownloadPipelineArtifact@2
@@ -64,7 +65,7 @@ stages:
       inputs:
         artifact: 'terraform-plan'
         path: '$(System.DefaultWorkingDirectory)'  
-          
+
 - stage: terraform_destroy
   jobs:
   - job: destroy
