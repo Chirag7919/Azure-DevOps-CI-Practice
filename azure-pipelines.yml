@@ -39,7 +39,7 @@ stages:
         targetPath: '$(System.DefaultWorkingDirectory)/tfplan'
         artifact: 'terraform-plan'
         publishLocation: 'pipeline'
-        
+
 - stage: terraform_apply
   jobs:
   - job: init
@@ -58,7 +58,13 @@ stages:
         provider: 'azurerm'
         command: 'apply'
         environmentServiceNameAzureRM: 'Pay-As-You-Go (36acc020-70d9-4256-b01b-f8395250115f)'
-        
+
+    - task: DownloadPipelineArtifact@2
+      displayName: 'Download Terraform Plan'
+      inputs:
+        artifact: 'terraform-plan'
+        path: '$(System.DefaultWorkingDirectory)'  
+          
 - stage: terraform_destroy
   jobs:
   - job: destroy
