@@ -55,7 +55,7 @@ stages:
         backendAzureRmContainerName: 'nitu'
         backendAzureRmKey: 'terraform.tfstate'    
 
-# ADD THESE 2 LINES HERE
+
     - script: terraform state list
       displayName: 'Check Terraform State'
       
