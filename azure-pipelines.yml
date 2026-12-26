@@ -17,6 +17,9 @@ stages:
         backendAzureRmContainerName: 'nitu'
         backendAzureRmKey: 'terraform.tfstate'
 
+    - script: terraform fmt -check -recursive
+      displayName: 'Terraform Format Check'    
+
     - task: TerraformTask@5
       inputs:
         provider: 'azurerm'
